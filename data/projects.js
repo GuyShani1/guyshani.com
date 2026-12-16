@@ -41,7 +41,7 @@ window.SITE = {
     // Columns under the statement, in this order (3 per row).
     blocks: [
       { label: "Contact", items: [
-        '<a href="mailto:hello@example.com">hello@example.com</a>',
+        '<a href="mailto:guyshanidesigns@gmail.com">guyshanidesigns@gmail.com</a>',
         '<a href="https://www.instagram.com/guysha___/" target="_blank" rel="noopener">Instagram</a>',
         '<a href="cv.pdf" target="_blank">Curriculum Vitae</a>',
         "Tel Aviv, Israel"
