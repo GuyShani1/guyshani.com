@@ -706,7 +706,14 @@
   function scrollToId(id, smooth) {
     const el = document.getElementById(id);
     if (!el) return false;
-    el.scrollIntoView({ behavior: smooth && !reduce ? "smooth" : "auto", block: "start" });
+    const behavior = smooth && !reduce ? "smooth" : "auto";
+    if (id === "information" && el.children.length) {
+      // frame the information itself (statement to last block), not the white space above it
+      const kids = [...el.children], top = Math.min(...kids.map((k) => k.getBoundingClientRect().top)), bottom = Math.max(...kids.map((k) => k.getBoundingClientRect().bottom));
+      const head = ($(".site-header") || { offsetHeight: 0 }).offsetHeight, room = innerHeight - head, h = bottom - top;
+      const y = scrollY + top - head - (h < room ? (room - h) / 2 : 24);
+      window.scrollTo({ top: Math.max(0, y), behavior });
+    } else el.scrollIntoView({ behavior, block: "start" });
     try { history.replaceState(null, "", "#" + id); } catch (e) {}
     return true;
   }
