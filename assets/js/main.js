@@ -582,18 +582,14 @@
     // nothing to scroll (one piece, or everything fits): no counter / hint
     const fits = () => { foot.style.visibility = strip.scrollWidth <= strip.clientWidth + 2 ? "hidden" : ""; };
     requestAnimationFrame(fits); addEventListener("resize", fits); figs.forEach((f) => f.querySelector("img") && f.querySelector("img").addEventListener("load", fits));
-    // mouse: drag to move; a plain mouse wheel moves the strip sideways until it reaches an end
+    // mouse: drag to move
     let down = false, sx = 0, sl = 0, moved = 0;
     strip.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse" || e.button !== 0 || e.target.closest("video[controls]")) return; down = true; moved = 0; sx = e.clientX; sl = strip.scrollLeft; strip.classList.add("grab"); });
     addEventListener("pointermove", (e) => { if (!down) return; const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx)); strip.scrollLeft = sl - dx; });
     addEventListener("pointerup", () => { down = false; strip.classList.remove("grab"); });
     strip.addEventListener("click", (e) => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
     strip.addEventListener("dragstart", (e) => e.preventDefault());
-    strip.addEventListener("wheel", (e) => {
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;            // trackpads already scroll sideways
-      const max = strip.scrollWidth - strip.clientWidth;
-      if ((e.deltaY > 0 && strip.scrollLeft < max - 1) || (e.deltaY < 0 && strip.scrollLeft > 0)) { e.preventDefault(); strip.scrollLeft += e.deltaY; }
-    }, { passive: false });
+    // no wheel hijacking: trackpads scroll sideways natively, mice can drag
   }
   function buildGallery(root, media, ctrl) {
     // groups (a new one starts at  row: true)

@@ -720,3 +720,6 @@ body[data-page="project"] .project-meta { padding-top: 1.9rem; }
 /* fewer flashes while loading */
 .proj-cycle img { transition: opacity 450ms ease; }
 .marquee-track:not(.ready) { visibility: hidden; }
+/* image strip: free scrolling on desktop (no snapping back), gentle snap only on phones */
+.g-strip { scroll-snap-type: none; }
+@media (max-width: 760px) { .g-strip { scroll-snap-type: x proximity; } }
