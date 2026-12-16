@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/css/style.css?v=1797453129">
+<title>Guy Shani — Portfolio</title>
+<meta name="claude:search" content="A dark design portfolio site with giant scrolling marquee rows, one per project, that slow on hover and can be dragged. Each row opens a project page with a description and a four-column image grid. Modeled on the structure of a Cargo template, with a draggable lab canvas of experiments, an information section and footer.">
+<meta name="description" content="Guy Shani. Design, type, motion and creative tools.">
+</head>
+<body data-page="home">
+<header class="site-header"></header>
+<main>
+  <section class="rows" id="index" aria-label="Projects"></section>
+
+
+  <section class="information" id="information" aria-label="Information"></section>
+
+  <section class="playground" id="lab" aria-label="Lab">
+    <div class="pg-bar caption">
+      <div class="left">
+        <span class="pg-title">Lab</span>
+      </div>
+    </div>
+    <div class="pg-main"></div>
+  </section>
+</main>
+<div class="lb" hidden role="dialog" aria-modal="true" aria-label="Lab item">
+  <div class="lb-ctrl caption"><button type="button" data-lb="prev">← Prev</button><button type="button" data-lb="next">Next →</button><button type="button" data-lb="close">Close</button></div>
+  <div class="lb-media"></div>
+  <div class="lb-side"></div>
+</div>
+<footer class="site-footer"></footer>
+<script src="data/projects.js?v=1797453129"></script>
+<script src="data/suns.js?v=1797453129"></script>
+<script src="data/playground.js?v=1797453129"></script>
+<script src="assets/js/main.js?v=1797453129"></script>
+<script src="assets/js/playground.js?v=1797453129"></script>
+</body>
+</html>

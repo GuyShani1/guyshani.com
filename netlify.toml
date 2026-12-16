@@ -1,0 +1,17 @@
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"   # the Moss case study is shown in a frame from this same site
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# the editor only works on your own computer; don't serve it on the live site
+[[redirects]]
+  from = "/editor.html"
+  to = "/"
+  status = 301
+  force = true

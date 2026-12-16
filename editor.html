@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio editor</title>
+<style>
+:root { --bg:#191919; --card:#242424; --line:rgba(255,255,255,.14); --ink:rgba(255,255,255,.88); --mute:rgba(255,255,255,.5); --acc:#00c600; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.4 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+header { position: sticky; top: 0; z-index: 5; display: flex; gap: 10px; align-items: center; padding: 12px 16px; background: var(--bg); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+header h1 { font-size: 14px; margin: 0 12px 0 0; font-weight: 600; }
+button, .btn { font: inherit; color: var(--ink); background: #2c2c2c; border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor: pointer; text-decoration: none; }
+button:hover, .btn:hover { border-color: rgba(255,255,255,.4); }
+button.primary { background: var(--acc); color: #000; border-color: var(--acc); font-weight: 600; }
+button.danger { color: #ff6b6b; }
+button.small { padding: 3px 8px; font-size: 12px; }
+button:disabled { opacity: .4; cursor: default; }
+.tabs button[aria-pressed="true"] { background: var(--ink); color: #000; }
+#status { color: var(--mute); margin-left: auto; }
+main { display: grid; grid-template-columns: 300px 1fr; min-height: calc(100vh - 58px); }
+aside { border-right: 1px solid var(--line); padding: 12px; overflow: auto; }
+aside .list { display: grid; gap: 6px; margin-top: 10px; }
+.item { display: flex; gap: 6px; align-items: center; padding: 8px; border-radius: 6px; background: var(--card); border: 1px solid transparent; cursor: pointer; }
+.item.on { border-color: var(--acc); }
+.item .t { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.item img { width: 32px; height: 32px; object-fit: cover; border-radius: 3px; background: #333; }
+section.edit { padding: 16px 20px 60px; overflow: auto; max-width: 900px; }
+label { display: block; color: var(--mute); font-size: 12px; margin: 14px 0 4px; }
+input[type=text], input[type=number], textarea { width: 100%; font: inherit; color: var(--ink); background: #111; border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+textarea { min-height: 110px; resize: vertical; }
+.hint { color: var(--mute); font-size: 12px; margin-top: 4px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips label { margin: 0; display: inline-flex; gap: 5px; align-items: center; padding: 4px 10px; border: 1px solid var(--line); border-radius: 20px; color: var(--ink); cursor: pointer; font-size: 13px; }
+.chips input { accent-color: var(--acc); }
+.row2 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.drop { margin-top: 8px; border: 1px dashed rgba(255,255,255,.3); border-radius: 8px; padding: 22px; text-align: center; color: var(--mute); cursor: pointer; }
+.drop.over { border-color: var(--acc); color: var(--ink); }
+.media { display: grid; gap: 8px; margin-top: 10px; }
+.m { display: grid; grid-template-columns: 90px 1fr auto; gap: 10px; align-items: center; background: var(--card); padding: 8px; border-radius: 6px; }
+.m img, .m video { width: 90px; height: 68px; object-fit: cover; border-radius: 4px; background: #333; }
+.m .ctl { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+.m .opts { display: flex; gap: 12px; align-items: center; font-size: 12px; color: var(--mute); margin-top: 6px; flex-wrap: wrap; }
+.m .opts select, .m .opts input[type=number] { font: inherit; color: var(--ink); background: #111; border: 1px solid var(--line); border-radius: 4px; padding: 2px 4px; width: auto; }
+.empty { color: var(--mute); padding: 40px 0; }
+.intro { max-width: 560px; padding: 40px 24px; }
+.intro ol { color: var(--mute); padding-left: 18px; }
+.intro code { color: var(--ink); }
+.busy { position: fixed; inset: auto 16px 16px auto; background: #000; border: 1px solid var(--line); padding: 10px 14px; border-radius: 8px; display: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Portfolio editor</h1>
+  <button id="connect" class="primary">Open site folder…</button>
+  <span class="tabs"><button data-tab="projects" aria-pressed="true">Projects</button> <button data-tab="lab" aria-pressed="false">Lab</button></span>
+  <button id="save" class="primary" disabled>Save</button>
+  <a class="btn" href="index.html" target="_blank">Open site ↗</a>
+  <span id="status">Not connected</span>
+</header>
+
+<div id="app">
+  <div class="intro">
+    <p><b>How it works.</b> This page edits your site folder directly. Nothing is uploaded anywhere.</p>
+    <ol>
+      <li>Use Chrome or Edge, and open this file (<code>editor.html</code>) from your site folder.</li>
+      <li>Click <b>Open site folder…</b> and choose the folder that holds <code>index.html</code>. Allow editing when Chrome asks.</li>
+      <li>Add or change projects and Lab items. Images are turned into small WebP files and thumbnails for you.</li>
+      <li>Click <b>Save</b>, then <b>Open site</b> (or refresh it) to see the result.</li>
+    </ol>
+    <p class="hint">Videos: compressed videos load faster. Run <code>bash tools/make_videos.sh</code> after adding them, or add them as they are if they're small (under ~8 MB).</p>
+  </div>
+</div>
+<div class="busy" id="busy">Working…</div>
+
+<script>
+{
+const DISCIPLINES = ["Graphic Design", "Animation", "Branding", "Typography", "Interactive", "UI / UX", "Illustration", "Photography", "Motion Design", "Model Making", "Research"];
+const LAB_W = { S: 200, M: 270, L: 340 };
+let root = null, SITE = null, PROJECTS = [], LAB = [], LAB_SAMPLE = false;
+let tab = "projects", sel = 0, dirty = false;
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const slugify = (s) => String(s).replace(/<[^>]*>|\[img\d*\]/g, "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "project";
+const isVideo = (s) => /\.(mp4|webm|mov)$/i.test(s || "");
+const status = (t) => ($("#status").textContent = t);
+const busy = (on, t) => { const b = $("#busy"); b.style.display = on ? "block" : "none"; if (t) b.textContent = t; };
+const markDirty = () => { dirty = true; $("#save").disabled = false; status("Unsaved changes"); };
+addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+/* ---------- folder access ---------- */
+async function dir(path, create = true) {
+  let d = root;
+  for (const part of path.split("/").filter(Boolean)) d = await d.getDirectoryHandle(part, { create });
+  return d;
+}
+async function readText(path) {
+  const parts = path.split("/"); const name = parts.pop();
+  const f = await (await (await dir(parts.join("/"), false)).getFileHandle(name)).getFile();
+  return f.text();
+}
+async function writeFile(path, data) {
+  const parts = path.split("/"); const name = parts.pop();
+  const fh = await (await dir(parts.join("/"))).getFileHandle(name, { create: true });
+  const w = await fh.createWritable(); await w.write(data); await w.close();
+}
+async function fileURL(path) {
+  try { const parts = path.split("/"); const name = parts.pop(); const f = await (await (await dir(parts.join("/"), false)).getFileHandle(name)).getFile(); return URL.createObjectURL(f); }
+  catch (e) { return ""; }
+}
+function evalData(src) {           // run the data file in a sandbox object
+  const w = {}; new Function("window", src)(w); return w;
+}
+
+$("#connect").addEventListener("click", async () => {
+  if (!window.showDirectoryPicker) { alert("This browser can't edit folders. Please open editor.html in Chrome or Edge."); return; }
+  try {
+    root = await window.showDirectoryPicker({ mode: "readwrite" });
+    const a = evalData(await readText("data/projects.js"));
+    const b = evalData(await readText("data/playground.js"));
+    SITE = a.SITE; PROJECTS = a.PROJECTS || []; LAB = b.PLAYGROUND || []; LAB_SAMPLE = !!b.PLAYGROUND_IS_SAMPLE;
+    status(`Connected: ${root.name}`); dirty = false; $("#save").disabled = true; sel = 0; render();
+  } catch (e) {
+    if (e.name !== "AbortError") alert("Couldn't read the site. Choose the folder that contains index.html and the data folder.\n\n" + e.message);
+  }
+});
+document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => {
+  tab = b.dataset.tab; sel = 0;
+  document.querySelectorAll("[data-tab]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  render();
+}));
+
+/* ---------- images: resize to WebP + thumbnail ---------- */
+async function toWebp(fileOrBitmap, max, q = 0.86) {
+  const bmp = fileOrBitmap instanceof ImageBitmap ? fileOrBitmap : await createImageBitmap(fileOrBitmap);
+  const s = Math.min(1, max / Math.max(bmp.width, bmp.height));
+  const c = document.createElement("canvas"); c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+  c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+  return { blob: await new Promise((r) => c.toBlob(r, "image/webp", q)), w: bmp.width, h: bmp.height };
+}
+async function videoFrame(file) {
+  const v = document.createElement("video"); v.muted = true; v.src = URL.createObjectURL(file);
+  await new Promise((r, j) => { v.onloadeddata = r; v.onerror = j; });
+  v.currentTime = Math.min(0.1, v.duration || 0); await new Promise((r) => (v.onseeked = r));
+  const bmp = await createImageBitmap(v); URL.revokeObjectURL(v.src); return bmp;
+}
+async function hasAudio(file) {     // best guess: does this video have a sound track?
+  try {
+    const v = document.createElement("video"); v.src = URL.createObjectURL(file);
+    await new Promise((r, j) => { v.onloadedmetadata = r; v.onerror = j; });
+    const yes = v.mozHasAudio || (v.audioTracks && v.audioTracks.length > 0) || Boolean(v.webkitAudioDecodedByteCount) || undefined;
+    URL.revokeObjectURL(v.src); return yes === undefined ? true : !!yes;
+  } catch (e) { return false; }
+}
+const cleanName = (n) => n.replace(/\.[^.]+$/, "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "file";
+async function importFiles(files, folder) {        // returns [{src, w, h}]
+  const out = [];
+  for (const f of files) {
+    const base = `${cleanName(f.name)}-${Date.now().toString(36).slice(-4)}`;
+    busy(true, `Adding ${f.name}…`);
+    try {
+      if (f.type.startsWith("video/") || isVideo(f.name)) {
+        if (f.size > 8e6 && !confirm(`${f.name} is ${(f.size / 1e6).toFixed(0)} MB. Big videos load slowly; it's better to run tools/make_videos.sh on it. Add it anyway?`)) continue;
+        const ext = f.name.split(".").pop().toLowerCase() === "mov" ? "mov" : f.name.split(".").pop().toLowerCase();
+        await writeFile(`${folder}/${base}.${ext}`, f);
+        const frame = await videoFrame(f);
+        const poster = await toWebp(frame, 1600, 0.82);
+        await writeFile(`${folder}/${base}.poster.webp`, poster.blob);
+        await writeFile(`${folder}/thumbs/${base}.poster.webp`, (await toWebp(frame, 400, 0.78)).blob);
+        out.push({ src: `${folder}/${base}.${ext}`, w: poster.w, h: poster.h, sound: await hasAudio(f) });
+      } else if (f.type === "image/gif" || /\.gif$/i.test(f.name)) {
+        // GIFs stay as they are so they keep moving; a still thumbnail is made for previews
+        if (f.size > 8e6 && !confirm(`${f.name} is ${(f.size / 1e6).toFixed(0)} MB — big GIFs load slowly (a short MP4 is usually 10× smaller). Add it anyway?`)) continue;
+        await writeFile(`${folder}/${base}.gif`, f);
+        const t = await toWebp(f, 400, 0.78);
+        await writeFile(`${folder}/thumbs/${base}.webp`, t.blob);
+        out.push({ src: `${folder}/${base}.gif`, w: t.w, h: t.h });
+      } else if (f.type.startsWith("image/")) {
+        const big = await toWebp(f, 2000);
+        await writeFile(`${folder}/${base}.webp`, big.blob);
+        await writeFile(`${folder}/thumbs/${base}.webp`, (await toWebp(f, 400, 0.78)).blob);
+        out.push({ src: `${folder}/${base}.webp`, w: big.w, h: big.h });
+      }
+    } catch (e) { alert(`Couldn't add ${f.name}: ${e.message}`); }
+  }
+  busy(false); return out;
+}
+// inline title image: centre 4:3 crop, 400px
+async function makeInline(src, folder) {
+  const parts = src.split("/"); const name = parts.pop().replace(/\.(webp|poster\.webp)$/, "");
+  const f = await (await (await dir(parts.join("/"), false)).getFileHandle(isVideo(src) ? src.split("/").pop().replace(/\.(mp4|webm|mov)$/i, ".poster.webp") : src.split("/").pop())).getFile();
+  const bmp = await createImageBitmap(f);
+  let w = bmp.width, h = Math.round(w * 3 / 4); if (h > bmp.height) { h = bmp.height; w = Math.round(h * 4 / 3); }
+  const c = document.createElement("canvas"); c.width = 400; c.height = 300;
+  c.getContext("2d").drawImage(bmp, (bmp.width - w) / 2, (bmp.height - h) / 2, w, h, 0, 0, 400, 300);
+  const path = `${folder}/inline-${cleanName(name)}.webp`;
+  await writeFile(path, await new Promise((r) => c.toBlob(r, "image/webp", 0.82)));
+  return path;
+}
+
+/* ---------- render ---------- */
+function render() {
+  if (!root) return;
+  const list = tab === "projects" ? PROJECTS : LAB;
+  sel = Math.max(0, Math.min(sel, list.length - 1));
+  $("#app").innerHTML = `<main><aside>
+      <button id="add" class="primary">+ New ${tab === "projects" ? "project" : "Lab item(s)"}</button>
+      <div class="hint">${tab === "projects" ? "Order here = order on the homepage." : "Order here = order on the canvas."}</div>
+      <div class="list">${list.map((it, i) => `<div class="item${i === sel ? " on" : ""}" data-i="${i}">
+        <span class="t">${esc(String(it.title || "Untitled").replace(/<[^>]*>|\[img\d*\]/g, "").trim())}</span>
+        <button class="small" data-mv="-1" title="Move up">↑</button><button class="small" data-mv="1" title="Move down">↓</button></div>`).join("")}</div>
+    </aside><section class="edit">${list.length ? (tab === "projects" ? projectForm(PROJECTS[sel]) : labForm(LAB[sel])) : `<p class="empty">Nothing here yet.</p>`}</section></main>`;
+  $("#add").addEventListener("click", tab === "projects" ? addProject : addLab);
+  $("#app").querySelectorAll(".item").forEach((el) => el.addEventListener("click", (e) => {
+    const i = +el.dataset.i, mv = e.target.dataset.mv;
+    if (mv) { e.stopPropagation(); const j = i + +mv; if (j < 0 || j >= list.length) return; [list[i], list[j]] = [list[j], list[i]]; sel = j; markDirty(); }
+    else sel = i;
+    render();
+  }));
+  if (list.length) (tab === "projects" ? bindProject : bindLab)();
+}
+
+/* ---------- projects ---------- */
+const paras = (html) => String(html || "").replace(/<\/p>\s*<p>/g, "\n\n").replace(/<\/?p>/g, "").trim();
+const toHTML = (txt) => txt.split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean).map((s) => `<p>${s.replace(/\n/g, "<br>")}</p>`).join("");
+function projectForm(p) {
+  const cats = [].concat(p.category || []);
+  return `
+  <label>Title (big scrolling line)</label>
+  <input type="text" id="f-title" value="${esc(p.title)}">
+  <div class="hint">Put words in &lt;i&gt;…&lt;/i&gt; for italics. Write [img] where an icon should sit (icon of the 1st discipline), [img2] for the 2nd discipline’s icon.</div>
+  <div class="row2">
+    <div><label>Year</label><input type="text" id="f-year" value="${esc(p.year)}"></div>
+    <div><label>Tools</label><input type="text" id="f-tools" value="${esc(p.tools)}" placeholder="Figma, InDesign…"></div>
+    <div><label>Scroll speed</label><input type="number" id="f-speed" value="${Math.abs(p.speed || 50)}" min="10" max="150"></div>
+  </div>
+  <label>Disciplines</label>
+  <div class="chips">${[...new Set([...DISCIPLINES, ...cats])].map((d) => `<label><input type="checkbox" value="${esc(d)}"${cats.includes(d) ? " checked" : ""}>${esc(d)}</label>`).join("")}</div>
+  <input type="text" id="f-newcat" placeholder="Add another discipline and press Enter" style="margin-top:8px">
+  <label>Description</label>
+  <textarea id="f-desc">${esc(paras(p.description))}</textarea>
+  <div class="hint">Leave an empty line between paragraphs.</div>
+  <label>Links (one per line: Label | https://…)</label>
+  <textarea id="f-links" style="min-height:60px">${esc((p.links || []).map((l) => `${l.label} | ${l.url}`).join("\n"))}</textarea>
+  <label>Images & videos</label>
+  <div class="drop" id="drop">Drop images or videos here, or click to choose</div>
+  <input type="file" id="pick" multiple accept="image/*,video/*,.gif" hidden>
+  <div class="media" id="media"></div>
+  <p style="margin-top:28px"><button class="danger" id="del">Delete this project</button> <span class="hint">(files stay in the folder)</span></p>`;
+}
+async function renderMedia(p) {
+  const box = $("#media"); if (!box) return;
+  const items = p.media || [];
+  box.innerHTML = items.length ? "" : `<div class="hint">No images yet.</div>`;
+  for (const [i, m] of items.entries()) {
+    const url = await fileURL(m.src && isVideo(m.src) ? m.src.replace(/\.(mp4|webm|mov)$/i, ".poster.webp") : m.src);
+    const el = document.createElement("div"); el.className = "m";
+    el.innerHTML = `<img src="${url}" alt="">
+      <div><input type="text" value="${esc(m.caption)}" placeholder="Caption (optional)" data-k="caption">
+        <div class="opts">
+          <label style="margin:0;display:inline-flex;gap:4px;color:inherit"><input type="checkbox" data-k="inline"${m.inline ? " checked" : ""}> Crop for title</label>
+          ${isVideo(m.src) ? `<label style="margin:0;display:inline-flex;gap:4px;color:inherit"><input type="checkbox" data-k="sound"${m.sound ? " checked" : ""}> Sound button</label>` : ""}
+          <span>Width: <select data-k="span"><option value="">Auto</option>${[1, 2, 3, 4].map((n) => `<option value="${n}"${m.span == n ? " selected" : ""}>${n}/4</option>`).join("")}</select></span>
+          <span>${esc(m.src.split("/").pop())}</span>
+        </div></div>
+      <div class="ctl"><button class="small" data-a="up">↑</button><button class="small" data-a="down">↓</button><button class="small danger" data-a="rm">Remove</button></div>`;
+    el.querySelector('[data-k="caption"]').addEventListener("input", (e) => { m.caption = e.target.value; markDirty(); });
+    const sk = el.querySelector('[data-k="sound"]'); if (sk) sk.addEventListener("change", (e) => { if (e.target.checked) m.sound = true; else delete m.sound; markDirty(); });
+    el.querySelector('[data-k="span"]').addEventListener("change", (e) => { if (e.target.value) m.span = +e.target.value; else delete m.span; markDirty(); });
+    el.querySelector('[data-k="inline"]').addEventListener("change", async (e) => {
+      if (e.target.checked) { busy(true, "Making title image…"); try { m.inline = await makeInline(m.src, `images/${p.slug}`); } catch (err) { alert(err.message); e.target.checked = false; } busy(false); }
+      else delete m.inline;
+      markDirty();
+    });
+    el.querySelectorAll("[data-a]").forEach((b) => b.addEventListener("click", () => {
+      const a = b.dataset.a;
+      if (a === "rm") items.splice(i, 1);
+      else { const j = i + (a === "up" ? -1 : 1); if (j < 0 || j >= items.length) return; [items[i], items[j]] = [items[j], items[i]]; }
+      markDirty(); renderMedia(p);
+    }));
+    box.appendChild(el);
+  }
+}
+function bindProject() {
+  const p = PROJECTS[sel];
+  const on = (id, fn, ev = "input") => $(id).addEventListener(ev, (e) => { fn(e.target.value); markDirty(); });
+  on("#f-title", (v) => { p.title = v; $(".item.on .t").textContent = v.replace(/<[^>]*>|\[img\d*\]/g, "").trim() || "Untitled"; });
+  on("#f-year", (v) => (p.year = v));
+  on("#f-tools", (v) => (p.tools = v));
+  on("#f-speed", (v) => (p.speed = -Math.abs(+v || 50)));
+  on("#f-desc", (v) => (p.description = toHTML(v)));
+  on("#f-links", (v) => (p.links = v.split("\n").map((l) => l.split("|").map((s) => s.trim())).filter((a) => a[1]).map(([label, url]) => ({ label: label || "Link", url }))));
+  document.querySelectorAll(".chips input").forEach((c) => c.addEventListener("change", () => {
+    p.category = [...document.querySelectorAll(".chips input:checked")].map((x) => x.value); markDirty();
+  }));
+  $("#f-newcat").addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" || !e.target.value.trim()) return;
+    p.category = [...[].concat(p.category || []), e.target.value.trim()]; markDirty(); render();
+  });
+  const drop = $("#drop"), pick = $("#pick");
+  const add = async (files) => { const got = await importFiles([...files], `images/${p.slug}`); p.media = [...(p.media || []), ...got.map((g) => (g.sound ? { src: g.src, caption: "", sound: true } : { src: g.src, caption: "" }))]; if (got.length) markDirty(); renderMedia(p); };
+  drop.addEventListener("click", () => pick.click());
+  pick.addEventListener("change", () => add(pick.files));
+  drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("over"); });
+  drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+  drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("over"); add(e.dataTransfer.files); });
+  $("#del").addEventListener("click", () => { if (!confirm("Delete this project from the site? (Its files stay in the folder.)")) return; PROJECTS.splice(sel, 1); markDirty(); render(); });
+  renderMedia(p);
+}
+function addProject() {
+  const title = prompt("Project title:"); if (!title) return;
+  let slug = slugify(title), n = 2; while (PROJECTS.some((p) => p.slug === slug)) slug = `${slugify(title)}-${n++}`;
+  PROJECTS.unshift({ slug, title, speed: -50, year: String(new Date().getFullYear()), category: [], tools: "", description: "", media: [] });
+  sel = 0; markDirty(); render();
+}
+
+/* ---------- Lab ---------- */
+function labForm(it) {
+  const size = Object.entries(LAB_W).reduce((a, [k, v]) => (Math.abs(v - (it.w || 260)) < Math.abs(LAB_W[a] - (it.w || 260)) ? k : a), "M");
+  return `
+  <div class="m" style="grid-template-columns:160px 1fr"><img id="lab-img" style="width:160px;height:120px" alt=""><div>
+    <label style="margin-top:0">Title</label><input type="text" id="l-title" value="${esc(it.title)}">
+    <div class="row2" style="grid-template-columns:1fr 1fr">
+      <div><label>Date</label><input type="text" id="l-date" value="${esc(it.date)}" placeholder="2026-12"></div>
+      <div><label>Size on the canvas</label><div class="chips">${Object.keys(LAB_W).map((k) => `<label><input type="radio" name="sz" value="${k}"${k === size ? " checked" : ""}>${k}</label>`).join("")}</div></div>
+    </div></div></div>
+  <label>Note (shown when opened)</label><textarea id="l-note" style="min-height:70px">${esc(it.note)}</textarea>
+  <label>Tags (comma separated)</label><input type="text" id="l-tags" value="${esc((it.tags || []).join(", "))}">
+  <p style="margin-top:28px"><button class="danger" id="l-del">Remove from Lab</button> <span class="hint">(the file stays in the folder)</span></p>`;
+}
+async function bindLab() {
+  const it = LAB[sel];
+  const on = (id, fn) => $(id).addEventListener("input", (e) => { fn(e.target.value); markDirty(); });
+  on("#l-title", (v) => { it.title = v; $(".item.on .t").textContent = v || "Untitled"; });
+  on("#l-date", (v) => (it.date = v));
+  on("#l-note", (v) => (it.note = v));
+  on("#l-tags", (v) => (it.tags = v.split(",").map((s) => s.trim()).filter(Boolean)));
+  document.querySelectorAll('[name="sz"]').forEach((r) => r.addEventListener("change", () => { it.w = LAB_W[r.value]; markDirty(); }));
+  $("#l-del").addEventListener("click", () => { LAB.splice(sel, 1); markDirty(); render(); });
+  const src = it.type === "video" ? (it.poster || it.src.replace(/\.(mp4|webm|mov)$/i, ".poster.webp")) : it.src;
+  $("#lab-img").src = await fileURL(src || "");
+}
+async function addLab() {
+  const pick = document.createElement("input"); pick.type = "file"; pick.multiple = true; pick.accept = "image/*,video/*";
+  pick.onchange = async () => {
+    const got = await importFiles([...pick.files], "playground");
+    const today = new Date(); const date = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}`;
+    got.forEach((g, k) => LAB.unshift({
+      title: pick.files[k] ? pick.files[k].name.replace(/\.[^.]+$/, "") : "Untitled", date,
+      type: isVideo(g.src) ? "video" : "image", src: g.src, ratio: `${g.w}/${g.h}`, w: LAB_W.M, tags: [], note: ""
+    }));
+    if (got.length) { sel = 0; markDirty(); render(); }
+  };
+  pick.click();
+}
+
+/* ---------- save ---------- */
+$("#save").addEventListener("click", async () => {
+  busy(true, "Saving…");
+  try {
+    const head = `/* Site content. Edited with editor.html (you can also edit this file by hand). */\n\n`;
+    await writeFile("data/projects.js", head + `window.SITE = ${JSON.stringify(SITE, null, 2)};\n\nwindow.PROJECTS = ${JSON.stringify(PROJECTS, null, 2)};\n`);
+    await writeFile("data/playground.js", head + `window.PLAYGROUND_IS_SAMPLE = ${LAB_SAMPLE};\n\nwindow.PLAYGROUND = ${JSON.stringify(LAB, null, 2)};\n`);
+    dirty = false; $("#save").disabled = true; status(`Saved ${new Date().toLocaleTimeString()} — refresh the site to see it`);
+  } catch (e) { alert("Couldn't save: " + e.message); }
+  busy(false);
+});
+}
+</script>
+</body>
+</html>
