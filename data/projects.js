@@ -78,8 +78,8 @@ window.SITE = {
 window.PROJECTS = [
   {
     slug: "methodology",
-    coverVideo: "images/methodology/01-cover-loop.mp4",   // phone card: the three floor posters, 3 s each
-    preview: ["images/methodology/10-print-1.mp4", "images/methodology/11-print-2.mp4", "images/methodology/12-print-3.mp4"],
+    coverVideo: "images/methodology/04-bikes.mp4",   // the bikes poster, animated
+    preview: ["images/methodology/04-bikes.poster.webp"],
     title: "<i>Methodology</i> / In Between",
     speed: -50,
     year: "2026",
