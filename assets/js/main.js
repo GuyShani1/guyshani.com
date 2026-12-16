@@ -280,6 +280,7 @@
       // keep the original + clones so the loop is seamless
       while (track.children.length > 1) track.lastElementChild.remove();
       m.w = first.getBoundingClientRect().width;
+      track.classList.add("ready");   // shown only once its copies are in place (no jump on load)
       if (!m.w) return;
       const needed = Math.ceil((row.clientWidth * 2) / m.w) + 1;
       for (let i = 0; i < needed; i++) {
@@ -465,7 +466,7 @@
       // image cards: show the next picture every 1.3 s while the card is on screen
       wrap.querySelectorAll(".proj-cycle").forEach((box) => {
         const imgs = [...box.children]; let i = 0, t = 0;
-        const run = (on) => { clearInterval(t); if (on && !reduceMotion) t = setInterval(() => { imgs[i].classList.remove("on"); i = (i + 1) % imgs.length; imgs[i].classList.add("on"); }, 1300); };
+        const run = (on) => { clearInterval(t); if (on && !reduceMotion) t = setInterval(() => { const n = (i + 1) % imgs.length; if (!(imgs[n].complete && imgs[n].naturalWidth)) { imgs[n].loading = "eager"; return; } imgs[i].classList.remove("on"); i = n; imgs[i].classList.add("on"); }, 1300);   // only switch to a picture that has finished loading };
         if ("IntersectionObserver" in window) new IntersectionObserver(([en]) => run(en.isIntersecting), { threshold: 0.3 }).observe(box);
       });
       rail.addEventListener("scroll", () => requestAnimationFrame(() => {

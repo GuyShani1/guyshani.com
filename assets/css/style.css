@@ -10,7 +10,7 @@
    To use Diatype: license it, add @font-face, and change --font below.
    ========================================================================== */
 
-@view-transition { navigation: auto; }
+/* page-to-page fade removed: pages are drawn by script, so the fade showed a blank page for a moment */
 ::view-transition-old(root) { animation: fade-out 140ms ease-in-out both; }
 ::view-transition-new(root) { animation: fade-in 200ms ease-in 80ms both; }
 @keyframes fade-out { to { opacity: 0; } }
@@ -716,3 +716,7 @@ body[data-page="project"] .project-meta { padding-top: 1.9rem; }
   .pg-rail .frame > img, .pg-rail .frame > video { object-fit: contain; }
 }
 .lb-media img, .lb-media video { object-fit: contain; }
+
+/* fewer flashes while loading */
+.proj-cycle img { transition: opacity 450ms ease; }
+.marquee-track:not(.ready) { visibility: hidden; }
