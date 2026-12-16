@@ -5,7 +5,7 @@
 @font-face { font-family: "Noto Sans Hebrew Variable"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../fonts/noto-sans-hebrew-hebrew-wght-normal.woff2") format("woff2-variations"); unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
 
 /* ==========================================================================
-   Portfolio — based on the structure of Cargo template "Graphic G440"
+   Guy Shani portfolio
    Font: Geist (free) stands in for Diatype (commercial, Dinamo).
    To use Diatype: license it, add @font-face, and change --font below.
    ========================================================================== */

@@ -1,6 +1,6 @@
 # Guy Shani — Portfolio
 
-A static site, based on the structure of the Cargo template "Graphic G440".
+A static site, hand-built in plain HTML, CSS and JavaScript.
 No build step, no framework, no third-party requests.
 
 ## Easiest: the editor
