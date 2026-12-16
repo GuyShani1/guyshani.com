@@ -43,7 +43,6 @@ window.SITE = {
       { label: "Contact", items: [
         '<a href="mailto:guyshanidesigns@gmail.com">guyshanidesigns@gmail.com</a>',
         '<a href="https://www.instagram.com/guysha___/" target="_blank" rel="noopener">Instagram</a>',
-        '<a href="cv.pdf" target="_blank">Curriculum Vitae</a>',
         "Tel Aviv, Israel"
       ] },
       { label: "Education", html: "<p>B.Des Visual Communication<br>Shenkar College, 3rd year</p>" },
