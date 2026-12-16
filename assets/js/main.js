@@ -557,7 +557,7 @@
     const wh = m.w && m.h ? ` width="${m.w}" height="${m.h}"` : "";
     const el = isVideo(m.src)
       ? `<video data-src="${esc(m.src)}" poster="${esc(posterOf(m))}"${wh} muted loop playsinline${ctrl ? " controls" : ""} preload="none" aria-label="${alt}"></video>`
-      : `<img src="${esc(m.src)}" srcset="${esc(thumbSrc(m))} 640w, ${esc(m.src)} ${m.w || 2000}w" sizes="${m._sizes || "50vw"}" alt="${alt}"${wh} ${first ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" ${fallback(m)}>`;
+      : `<img src="${esc(m.src)}"${GALLERY_SCROLL ? "" : ` srcset="${esc(thumbSrc(m))} 640w, ${esc(m.src)} ${m.w || 2000}w" sizes="${m._sizes || "50vw"}"`} alt="${alt}"${wh} ${first ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" ${fallback(m)}>`;
     return `<figure class="media${isVideo(m.src) ? " is-video" : ""}" ${st}>${el}</figure>`;
   }
   /* Project pages: true = the images sit in one sideways-scrolling strip; false = rows */
