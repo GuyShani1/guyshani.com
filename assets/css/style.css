@@ -754,3 +754,13 @@ body[data-page="project"] .project-meta { padding-top: 1.9rem; }
   .cue-item .sun-line path { stroke-width: 1.1px; }
 }
 @media (prefers-reduced-motion: reduce) { .cue-track, .cue-arrows b { animation: none; } .cue-arrows b { opacity: 1; } }
+
+/* ---------- desktop: snap to each section (Work, Information, Lab + footer) ---------- */
+@media (min-width: 761px) and (min-height: 560px) {
+  html { scroll-snap-type: y mandatory; scroll-padding-top: 49px; }
+  #index, #information, #lab { scroll-snap-align: start; }
+  /* Information is taller than a screen: let it also rest with its end at the bottom, so you can read all of it */
+  #information { scroll-snap-align: start end; }
+  /* in the Lab fold the canvas runs straight into the tile band */
+  body:not([data-page="project"]) .footer-band { margin-top: 0; }
+}

@@ -71,7 +71,10 @@
         `<div class="pg-zoom caption"><button type="button" data-z="-1" aria-label="Zoom out">−</button><button type="button" data-z="0" aria-label="Fit all">Fit</button><button type="button" data-z="1" aria-label="Zoom in">+</button></div>`;
       const cv = $(".pg-canvas", main);
       bindCanvas(cv);
+      fitFold(cv);
       fitAll(cv, 1.8);
+      // keep the Lab + footer in one screen when the window changes size
+      if (!window.__labFold) { window.__labFold = 1; addEventListener("resize", () => { const c = $(".pg-canvas", main); if (c) fitFold(c); }); }
       // open on the top of the list (most-liked videos come first in data/playground.js)
       const top = [...cv.querySelectorAll(".pg-item")].filter((el) => +el.dataset.i < 4);
       if (top.length) {
@@ -155,6 +158,19 @@
     applyZoom(cv);
     cv.scrollLeft = (x0 + (x1 - x0) / 2) * zoom - cv.clientWidth / 2;
     cv.scrollTop = (y0 + (y1 - y0) / 2) * zoom - cv.clientHeight / 2;
+  }
+
+  /* desktop: the canvas takes whatever height is left so the Lab bar, the canvas, the tile band and
+     the footer fill exactly one screen under the header (one "fold", the last snap stop) */
+  const foldMQ = window.matchMedia("(min-width: 761px) and (min-height: 560px)");
+  function fitFold(cv) {
+    if (!foldMQ.matches) { cv.style.height = ""; return; }
+    const head = ($(".site-header") || { offsetHeight: 0 }).offsetHeight;
+    const lab = cv.closest(".playground") || cv.parentElement;
+    const r = cv.getBoundingClientRect();
+    const above = r.top - lab.getBoundingClientRect().top;                         // the Lab bar
+    const below = document.documentElement.scrollHeight - (r.bottom + scrollY);    // gap, tile band, footer
+    cv.style.height = Math.max(300, innerHeight - head - above - below) + "px";
   }
 
   /* desktop canvas: pan the background, drag items, one click opens */
