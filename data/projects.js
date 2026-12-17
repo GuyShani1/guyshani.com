@@ -36,7 +36,7 @@ window.SITE = {
   information: {
     portrait: "images/about/guy.webp", // your photo beside the statement (remove the line to hide it)
     // The big line at the top of the Information section. <span class="muted">…</span> = grey text.
-    statement: 'Hey, I’m Guy Shani, and I design stuff. <i>Products, branding, motion, and digital experiences.</i> I like exploring where design and technology meet, and when the right tool doesn’t exist, I build it myself. <i>Making fun stuff, seriously.</i>',
+    statement: 'Hey, I’m Guy Shani, and I design stuff. I work on products, branding, motion and digital experiences. I love playing around with technology, exploring new ideas and building my own tools when I need them. <i>Taking fun seriously.</i>',
     // Four small columns underneath. Each has a label and either a list (items) or text (html).
     // Columns under the statement, in this order (3 per row).
     blocks: [
@@ -85,7 +85,7 @@ window.PROJECTS = [
     year: "2026",
     category: ["Graphic Design", "Creative Coding", "Typography"],
     tools: "Custom drawing tool",
-    description: "<p>Made in the Methodology: Design Language course. I built a tool for drawing with type on a trackpad, so every image is made of thousands of repeated words. Up close it’s all text. From far away it turns into a sun, a flower, a bike.</p><p>With it I made “In Between” (בין לבין), a poster series for a made up music festival that happens in the spaces between buildings.</p>",
+    description: "<p>Made in the Methodology: Design Language course. I built a tool for drawing with type on a trackpad, so every image is made of thousands of repeated letters.</p><p>With it I made “In Between” (בין לבין), a poster series for a made up music festival that happens in the spaces between buildings.</p>",
     media: [
       { src: "images/methodology/02-sun-post.mp4", w: 1080, h: 1350, row: true, caption: "" },
       { src: "images/methodology/03-flower.mp4", w: 1080, h: 1350, caption: "" },
@@ -105,12 +105,12 @@ window.PROJECTS = [
   },
   {
     slug: "between-homelands",
-    title: "Between Two <i>Homelands</i>",
+    title: "Two <i>Homelands</i>",
     speed: -45,
     year: "2026",
     category: ["Editorial", "Typography"],
     tools: "",
-    description: "<p>An editorial booklet about exile, coming back and identity. It follows people moving between continents and inside themselves. Big Hebrew and English type is broken into black and white shapes, so the page itself feels caught between two places.</p>",
+    description: "<p>An editorial booklet about exile, coming back and identity. It follows people moving between continents and inside themselves.</p>",
     media: [
       { src: "images/between-gallon/00-cover.webp", w: 1080, h: 1350, row: true, caption: "" },
       { src: "images/between-gallon/01-all-together.mp4", w: 1080, h: 1920, caption: "" },
@@ -132,12 +132,12 @@ window.PROJECTS = [
     cover: "moss/p/g3.jpg",
     coverFit: "contain",
     preview: ["moss/p/g3.jpg", "moss/p/session.jpg", "moss/p/work.jpg"],
-    title: "<i>Moss</i> Plant App",
+    title: "<i>Moss</i> Plant Care App",
     speed: -48,
     year: "2026",
     category: ["UI / UX", "3D", "Motion Design"],
     tools: "",
-    description: "<p>Moss helps you scan, identify, and care for your plants, from watering guidance to problem diagnosis and treatment. It also turns your plants into a personal collection you can customize and share.</p><p>Every plant is a soft silicone 3D object, generated as a still and then animated.</p>",
+    description: "<p>Moss helps you scan, identify, and care for your plants, from watering guidance to problem diagnosis and treatment. It also turns your plants into a personal collection you can customize and share.</p>",
     media: [
       { src: "moss/p/session.jpg", caption: "" },
       { src: "moss/p/g1.jpg", caption: "" },
@@ -151,7 +151,7 @@ window.PROJECTS = [
     year: "2025",
     category: ["Graphic Design", "Illustration"],
     tools: "",
-    description: "<p>Nine garden tools redrawn as heavy isometric pictograms in the language of brutalist architecture: a shovel, rake, watering can, lawn mower, shears, wheelbarrow, hose, chainsaw and more. One green, solid masses, thin white edges.</p><p>There’s one poster with the whole set and a series with one tool each, labelled in a pixel Hebrew font.</p>",
+    description: "<p>Nine garden tools redrawn as heavy isometric pictograms in the language of brutalist architecture.</p>",
     media: [
       { src: "images/garden-tools/01-all-tools.webp", w: 1600, h: 2000, row: true, caption: "The full set" },
       { src: "images/garden-tools/03-lawn-mower.webp", w: 1600, h: 2000, caption: "Lawn mower", inline: "images/garden-tools/inline-lawn-mower.webp" },
@@ -165,12 +165,12 @@ window.PROJECTS = [
     slug: "hapoel-album",
     coverVideo: "images/hapoel-album/10-stadium-film.mp4",
     preview: ["images/hapoel-album/10-stadium-film.mp4", "images/hapoel-album/01-stand-on-pitch.webp", "images/hapoel-album/22-stadium-3.webp"],
-    title: "See You in the Great <i>Stand</i> [img]",
+    title: "Forever <i>Together</i> [img]",
     speed: -45,
     year: "2025",
     category: ["Graphic Design", "Photography", "Model Making"],
     tools: "",
-    description: "<p>A vinyl cover in memory of the members of the Hapoel Tel Aviv community who fell. A tiny stand of red and white seats, covered in little fan scarves, sits on the touchline of a real pitch.</p><p>The back cover lists their names and ends with “See you in the great stand in the sky.”</p>",
+    description: "<p>A vinyl cover in memory of the members of the Hapoel Tel Aviv community who fell.</p>",
     media: [
       { src: "images/hapoel-album/02-front.webp", w: 2000, h: 1381, row: true, caption: "Front" },
       { src: "images/hapoel-album/03-back.webp", w: 2000, h: 1050, caption: "Back" },
@@ -195,7 +195,7 @@ window.PROJECTS = [
     year: "2026",
     category: ["Graphic Design", "Motion Design"],
     tools: "",
-    description: "<p>A poster for a Dandy &amp; Friends night on 22.12 at HIVE. Red and green, with pixel flowers growing around the frame, plus a looping riso style animation of the flower.</p>",
+    description: "<p>A poster for a Dandy &amp; Friends night on 22.12 at HIVE.</p>",
     media: [
       { src: "images/dandy-poster/01-poster.webp", w: 1428, h: 2000, caption: "" },
       { src: "images/dandy-poster/02-riso-loop.mp4", w: 1080, h: 1350, caption: "" },
@@ -209,7 +209,7 @@ window.PROJECTS = [
     year: "2026",
     category: ["Illustration", "Graphic Design"],
     tools: "",
-    description: "<p>Embroidered shirts for Hapoel Tel Aviv fans. Just the letters ה.ת.א, small, in red on white and black on sand.</p>",
+    description: "<p>Embroidered shirts for Hapoel Tel Aviv B.C team.</p>",
     media: [
       { src: "images/hapoel-tshirts/16-street.webp", w: 1339, h: 2000, row: true, caption: "" },
       { src: "images/hapoel-tshirts/12-laughing.webp", w: 1339, h: 2000, caption: "" },
@@ -224,12 +224,12 @@ window.PROJECTS = [
     slug: "hapoel-game-app",
     coverVideo: "images/hapoel-vs-beitar/15-table.mp4",   // phone card plays the live league table
     preview: ["images/hapoel-vs-beitar/15-table.poster.webp"],
-    title: "Hapoel Game <i>App</i>",
+    title: "Game Day <i>App</i>",
     speed: -48,
     year: "2025",
     category: ["UI / UX"],
     tools: "",
-    description: "<p>A matchday app for Hapoel Tel Aviv vs. Beitar Jerusalem. It has a landing page, a live timeline, VAR moments, the table, a graffiti wall and widgets.</p>",
+    description: "<p>A matchday app for Hapoel Tel Aviv vs. Beitar Jerusalem.</p>",
     media: [
       { src: "images/hapoel-vs-beitar/10-landing.mp4", w: 1080, h: 1350, row: true, caption: "" },
       { src: "images/hapoel-vs-beitar/11-homepage.mp4", w: 1080, h: 1350, caption: "" },
@@ -266,7 +266,7 @@ window.PROJECTS = [
     year: "2025",
     category: ["Animation", "Illustration"],
     tools: "",
-    description: "<p>A small model of a train carriage, made by hand. The speckled blue seats and floor, the window, the little signs and the LED display that says WC 8.10.</p>",
+    description: "<p>8.10. A small model of a train carriage, made by hand.</p>",
     media: [
       { src: "images/miri-train/01-model.webp", w: 1500, h: 2000, row: true, caption: "" },
       { src: "images/miri-train/02-detail.webp", w: 1500, h: 2000, caption: "" },
