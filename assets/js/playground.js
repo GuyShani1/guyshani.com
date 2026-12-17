@@ -160,10 +160,20 @@
   /* desktop canvas: pan the background, drag items, one click opens */
   function bindCanvas(cv) {
     cv.addEventListener("wheel", (e) => {
-      if (!(e.ctrlKey || e.metaKey)) return;          // pinch or ⌘/Ctrl + scroll zooms; plain scroll scrolls the page
-      e.preventDefault();
-      const rc = cv.getBoundingClientRect();
-      zoomTo(cv, zoom * Math.exp(-e.deltaY * 0.01), e.clientX - rc.left, e.clientY - rc.top);
+      if (e.ctrlKey || e.metaKey) {                    // pinch or ⌘/Ctrl + scroll zooms
+        e.preventDefault();
+        const rc = cv.getBoundingClientRect();
+        zoomTo(cv, zoom * Math.exp(-e.deltaY * 0.01), e.clientX - rc.left, e.clientY - rc.top);
+        return;
+      }
+      // plain scroll / trackpad swipe pans the canvas (Shift + wheel goes sideways).
+      // At an edge the scroll is left alone, so the page carries on and you never get stuck in the Lab.
+      const k = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? cv.clientHeight : 1;
+      let dx = e.deltaX * k, dy = e.deltaY * k;
+      if (e.shiftKey && !dx) { dx = dy; dy = 0; }
+      const l0 = cv.scrollLeft, t0 = cv.scrollTop;
+      cv.scrollLeft = l0 + dx; cv.scrollTop = t0 + dy;
+      if (cv.scrollLeft !== l0 || cv.scrollTop !== t0) e.preventDefault();
     }, { passive: false });
     cv.addEventListener("dblclick", (e) => e.preventDefault());
     let mode = null, sx = 0, sy = 0, ox = 0, oy = 0, moved = 0, el = null;
