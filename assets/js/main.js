@@ -730,10 +730,9 @@
     if (!SUNS.length) return;
     const el = document.createElement("button");
     el.type = "button"; el.className = "scroll-cue"; el.setAttribute("aria-label", "Scroll for more");
-    const order = SUNS.slice().sort(() => Math.random() - 0.5);
     // colour tiles like the footer band: red, yellow, green, blue; dark ink on yellow, off-white on the rest
     const unit = (i) => { const c = PRIMARY[i % PRIMARY.length], ink = c === "#FFDD00" ? "#111" : OFFWHITE;
-      return `<span class="cue-item" style="background:${c};color:${ink}">${sunOutline(order[i % order.length], ink)}<span>Scroll for <i>more</i></span><span class="cue-arrows" style="--d:${(i % 8) * -0.12}s"><b>↓</b><b>↓</b><b>↓</b></span></span>`; };
+      return `<span class="cue-item" style="background:${c};color:${ink}"><span>Scroll for <i>more</i></span><span class="cue-arrows" style="--d:${(i % 8) * -0.12}s"><b>↓</b><b>↓</b><b>↓</b></span></span>`; };
     el.innerHTML = `<span class="cue-track" aria-hidden="true"></span>`;
     document.body.appendChild(el);
     // Each half of the track must be wider than the screen, or a gap shows as it loops.
@@ -751,6 +750,8 @@
     };
     fill();
     addEventListener("resize", fill);
+    // the web font can load after the first measure and change the widths: measure again then
+    if (document.fonts) document.fonts.ready.then(() => { builtFor = 0; fill(); });
     const update = () => el.classList.toggle("gone", scrollY > 60 || document.documentElement.scrollHeight - innerHeight < 80);
     addEventListener("scroll", update, { passive: true }); addEventListener("resize", update);
     el.addEventListener("click", () => window.scrollBy({ top: innerHeight * 0.85, behavior: "smooth" }));
