@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geist-latin-wght-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=1797513639">
+<link rel="stylesheet" href="assets/css/style.css?v=1797516529">
 <title>Guy Shani</title>
 <meta name="description" content="Guy Shani. Design, type, motion and creative tools.">
 </head>
@@ -35,10 +35,18 @@
   <div class="lb-side"></div>
 </div>
 <footer class="site-footer"></footer>
-<script src="data/projects.js?v=1797513639"></script>
-<script src="data/suns.js?v=1797513639"></script>
-<script src="data/playground.js?v=1797513639"></script>
-<script src="assets/js/main.js?v=1797513639"></script>
-<script src="assets/js/playground.js?v=1797513639"></script>
+<script src="data/projects.js?v=1797516529"></script>
+<script src="data/suns.js?v=1797516529"></script>
+<script src="data/playground.js?v=1797516529"></script>
+<script src="assets/js/main.js?v=1797516529"></script>
+<script src="assets/js/playground.js?v=1797516529"></script>
+<!-- Analytics (GoatCounter): only on guyshani.com, projects counted as /project/<name> -->
+<script>
+if (/(^|\.)guyshani\.com$/.test(location.hostname)) {
+  window.goatcounter = { path: function (p) { var s = new URLSearchParams(location.search).get("p"); return s ? "/project/" + s : p; } };
+  var gc = document.createElement("script"); gc.async = true; gc.src = "https://gc.zgo.at/count.js";
+  gc.setAttribute("data-goatcounter", "https://guyshani.goatcounter.com/count"); document.head.appendChild(gc);
+}
+</script>
 </body>
 </html>
