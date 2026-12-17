@@ -741,7 +741,15 @@ body[data-page="project"] .project-meta { padding-top: 1.9rem; }
   .cue-item { display: inline-flex; align-items: center; gap: 0.25rem; height: 100%; padding: 0 0.55rem;
     font-size: 0.64rem; font-weight: 650; letter-spacing: -0.01em; line-height: 1; }
   .cue-item i { font-style: italic; }
+  /* three arrows that light up one after another, top to bottom: they read as falling.
+     Each tile starts a beat later than the one before, so it ripples along the strip. */
+  .cue-arrows { display: inline-flex; flex-direction: column; justify-content: center; height: 100%; margin-left: 0.1rem; }
+  .cue-arrows b { display: block; font-weight: 700; font-size: 0.5rem; line-height: 0.36rem; opacity: 0.25;
+    animation: cue-fall 0.96s steps(1, end) infinite; animation-delay: var(--d, 0s); }
+  .cue-arrows b:nth-child(2) { animation-delay: calc(var(--d, 0s) + 0.16s); }
+  .cue-arrows b:nth-child(3) { animation-delay: calc(var(--d, 0s) + 0.32s); }
+  @keyframes cue-fall { 0% { opacity: 1; } 33% { opacity: 0.25; } }
   .cue-item .sun-line { width: 0.85rem; height: 0.85rem; flex: none; }
   .cue-item .sun-line path { stroke-width: 1.1px; }
 }
-@media (prefers-reduced-motion: reduce) { .cue-track { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .cue-track, .cue-arrows b { animation: none; } .cue-arrows b { opacity: 1; } }

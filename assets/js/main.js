@@ -733,7 +733,7 @@
     const order = SUNS.slice().sort(() => Math.random() - 0.5);
     // colour tiles like the footer band: red, yellow, green, blue; dark ink on yellow, off-white on the rest
     const unit = (i) => { const c = PRIMARY[i % PRIMARY.length], ink = c === "#FFDD00" ? "#111" : OFFWHITE;
-      return `<span class="cue-item" style="background:${c};color:${ink}">${sunOutline(order[i % order.length], ink)}<span>Scroll for <i>more</i> ↓</span></span>`; };
+      return `<span class="cue-item" style="background:${c};color:${ink}">${sunOutline(order[i % order.length], ink)}<span>Scroll for <i>more</i></span><span class="cue-arrows" style="--d:${(i % 8) * -0.12}s"><b>↓</b><b>↓</b><b>↓</b></span></span>`; };
     const half = Array.from({ length: 8 }, (_, i) => unit(i)).join("");
     el.innerHTML = `<span class="cue-track" aria-hidden="true">${half}${half}</span>`;
     document.body.appendChild(el);
