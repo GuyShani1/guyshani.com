@@ -725,22 +725,20 @@
     if (here && id && scrollToId(id, true)) e.preventDefault();
   });
 
-  /* ---------- "Scroll for more" cue (desktop home, CSS hides it on small screens) ---------- */
+  /* ---------- "Scroll for more" cue: a thin moving title row pinned to the bottom (desktop home only, CSS hides it on phones) ---------- */
   function scrollCue() {
     if (!SUNS.length) return;
     const el = document.createElement("button");
-    el.type = "button"; el.className = "scroll-cue";
-    el.innerHTML = `<span class="cue-sun"></span><span class="cue-txt">Scroll for more</span><span class="cue-arrow" aria-hidden="true">↓</span>`;
+    el.type = "button"; el.className = "scroll-cue"; el.setAttribute("aria-label", "Scroll for more");
+    const order = SUNS.slice().sort(() => Math.random() - 0.5);
+    // colour tiles like the footer band: red, yellow, green, blue; dark ink on yellow, off-white on the rest
+    const unit = (i) => { const c = PRIMARY[i % PRIMARY.length], ink = c === "#FFDD00" ? "#111" : OFFWHITE;
+      return `<span class="cue-item" style="background:${c};color:${ink}">${sunOutline(order[i % order.length], ink)}<span>Scroll for <i>more</i> ↓</span></span>`; };
+    const half = Array.from({ length: 8 }, (_, i) => unit(i)).join("");
+    el.innerHTML = `<span class="cue-track" aria-hidden="true">${half}${half}</span>`;
     document.body.appendChild(el);
-    const sun = el.querySelector(".cue-sun");
-    let k = Math.floor(Math.random() * SUNS.length), timer = 0;
-    const step = () => { k = (k + 1) % SUNS.length; sun.innerHTML = sunOutline(SUNS[k], LINE_COLOURS[k % LINE_COLOURS.length]); };
-    step();
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const run = (on) => { clearInterval(timer); if (on && !still) timer = setInterval(step, 330); };
-    const update = () => { const hide = scrollY > 60 || document.documentElement.scrollHeight - innerHeight < 80; el.classList.toggle("gone", hide); run(!hide && !document.hidden); };
+    const update = () => el.classList.toggle("gone", scrollY > 60 || document.documentElement.scrollHeight - innerHeight < 80);
     addEventListener("scroll", update, { passive: true }); addEventListener("resize", update);
-    document.addEventListener("visibilitychange", update);
     el.addEventListener("click", () => window.scrollBy({ top: innerHeight * 0.85, behavior: "smooth" }));
     setTimeout(() => { el.classList.add("in"); update(); }, 900);
   }
