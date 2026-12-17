@@ -359,6 +359,7 @@ p + p { text-indent: 2.5em; }
   position: relative;
   height: min(82vh, 820px);
   overflow: hidden;          /* pan by dragging or scrolling; at an edge the wheel scrolls the page */
+  overscroll-behavior-x: none;   /* no swipe-to-go-back from the Lab */
   border-bottom: 1px solid var(--swatch-5);
   cursor: grab;
   scrollbar-width: none;

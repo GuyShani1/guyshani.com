@@ -173,7 +173,9 @@
       if (e.shiftKey && !dx) { dx = dy; dy = 0; }
       const l0 = cv.scrollLeft, t0 = cv.scrollTop;
       cv.scrollLeft = l0 + dx; cv.scrollTop = t0 + dy;
-      if (cv.scrollLeft !== l0 || cv.scrollTop !== t0) e.preventDefault();
+      // sideways swipes never reach the browser: on a Mac a sideways swipe past the edge means "Back".
+      // Up/down at an edge is left alone, so the page keeps scrolling.
+      if (cv.scrollLeft !== l0 || cv.scrollTop !== t0 || Math.abs(dx) > Math.abs(dy)) e.preventDefault();
     }, { passive: false });
     cv.addEventListener("dblclick", (e) => e.preventDefault());
     let mode = null, sx = 0, sy = 0, ox = 0, oy = 0, moved = 0, el = null;
