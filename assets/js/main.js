@@ -734,9 +734,23 @@
     // colour tiles like the footer band: red, yellow, green, blue; dark ink on yellow, off-white on the rest
     const unit = (i) => { const c = PRIMARY[i % PRIMARY.length], ink = c === "#FFDD00" ? "#111" : OFFWHITE;
       return `<span class="cue-item" style="background:${c};color:${ink}">${sunOutline(order[i % order.length], ink)}<span>Scroll for <i>more</i></span><span class="cue-arrows" style="--d:${(i % 8) * -0.12}s"><b>↓</b><b>↓</b><b>↓</b></span></span>`; };
-    const half = Array.from({ length: 8 }, (_, i) => unit(i)).join("");
-    el.innerHTML = `<span class="cue-track" aria-hidden="true">${half}${half}</span>`;
+    el.innerHTML = `<span class="cue-track" aria-hidden="true"></span>`;
     document.body.appendChild(el);
+    // Each half of the track must be wider than the screen, or a gap shows as it loops.
+    // Build enough tiles for this screen, then loop at a steady speed (about 45px a second).
+    const track = el.firstChild;
+    let builtFor = 0;
+    const fill = () => {
+      const w = Math.max(innerWidth, screen.width || 0);
+      if (w <= builtFor) return;
+      let n = 4, half;
+      do { n += 4; track.innerHTML = Array.from({ length: n }, (_, i) => unit(i)).join(""); half = track.scrollWidth; } while (half < w + 200 && n < 200);
+      track.innerHTML += track.innerHTML;
+      track.style.animationDuration = Math.round(half / 45) + "s";
+      builtFor = w;
+    };
+    fill();
+    addEventListener("resize", fill);
     const update = () => el.classList.toggle("gone", scrollY > 60 || document.documentElement.scrollHeight - innerHeight < 80);
     addEventListener("scroll", update, { passive: true }); addEventListener("resize", update);
     el.addEventListener("click", () => window.scrollBy({ top: innerHeight * 0.85, behavior: "smooth" }));
