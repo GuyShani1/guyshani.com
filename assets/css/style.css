@@ -729,7 +729,7 @@ body[data-page="project"] .project-meta { padding-top: 1.9rem; }
 @media (min-width: 761px) {
   .scroll-cue {
     display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
-    height: 1.6rem; padding: 0; margin: 0; overflow: hidden; border: 0;
+    height: 1.15rem; padding: 0; margin: 0; overflow: hidden; border: 0;
     font: inherit; text-align: left; background: var(--bg);
     cursor: pointer; opacity: 0; pointer-events: none;
     transform: translateY(100%); transition: transform 350ms cubic-bezier(.2,.7,.2,1), opacity 350ms;
@@ -738,10 +738,10 @@ body[data-page="project"] .project-meta { padding-top: 1.9rem; }
   .scroll-cue.in.gone { opacity: 0; pointer-events: none; transform: translateY(100%); }
   .cue-track { display: inline-flex; height: 100%; white-space: nowrap; will-change: transform; animation: band 40s linear infinite; }
   .scroll-cue:hover .cue-track { animation-play-state: paused; }
-  .cue-item { display: inline-flex; align-items: center; gap: 0.35rem; height: 100%; padding: 0 0.7rem;
-    font-size: 0.78rem; font-weight: 650; letter-spacing: -0.01em; line-height: 1; }
+  .cue-item { display: inline-flex; align-items: center; gap: 0.25rem; height: 100%; padding: 0 0.55rem;
+    font-size: 0.64rem; font-weight: 650; letter-spacing: -0.01em; line-height: 1; }
   .cue-item i { font-style: italic; }
-  .cue-item .sun-line { width: 1.1rem; height: 1.1rem; flex: none; }
-  .cue-item .sun-line path { stroke-width: 1.3px; }
+  .cue-item .sun-line { width: 0.85rem; height: 0.85rem; flex: none; }
+  .cue-item .sun-line path { stroke-width: 1.1px; }
 }
 @media (prefers-reduced-motion: reduce) { .cue-track { animation: none; } }
