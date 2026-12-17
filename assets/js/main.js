@@ -725,10 +725,30 @@
     if (here && id && scrollToId(id, true)) e.preventDefault();
   });
 
+  /* ---------- "Scroll for more" cue (desktop home, CSS hides it on small screens) ---------- */
+  function scrollCue() {
+    if (!SUNS.length) return;
+    const el = document.createElement("button");
+    el.type = "button"; el.className = "scroll-cue";
+    el.innerHTML = `<span class="cue-sun"></span><span class="cue-txt">Scroll for more</span><span class="cue-arrow" aria-hidden="true">↓</span>`;
+    document.body.appendChild(el);
+    const sun = el.querySelector(".cue-sun");
+    let k = Math.floor(Math.random() * SUNS.length), timer = 0;
+    const step = () => { k = (k + 1) % SUNS.length; sun.innerHTML = sunOutline(SUNS[k], LINE_COLOURS[k % LINE_COLOURS.length]); };
+    step();
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const run = (on) => { clearInterval(timer); if (on && !still) timer = setInterval(step, 330); };
+    const update = () => { const hide = scrollY > 60 || document.documentElement.scrollHeight - innerHeight < 80; el.classList.toggle("gone", hide); run(!hide && !document.hidden); };
+    addEventListener("scroll", update, { passive: true }); addEventListener("resize", update);
+    document.addEventListener("visibilitychange", update);
+    el.addEventListener("click", () => window.scrollBy({ top: innerHeight * 0.85, behavior: "smooth" }));
+    setTimeout(() => { el.classList.add("in"); update(); }, 900);
+  }
+
   renderHeader();
   renderFooter();
   footerBand();
-  if (page === "home") renderHome();
+  if (page === "home") { renderHome(); scrollCue(); }
   if (page === "project") {
     // a project always opens at the top (also when you arrive from "Next project")
     try { history.scrollRestoration = "manual"; } catch (e) {}
